@@ -1,0 +1,1267 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能学习规划助手</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --secondary-color: #6a75ff;
+            --accent-color: #6c5ce7;
+            --light-color: #f8f9ff;
+            --dark-color: #2d3748;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --border-radius: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6eeff 100%);
+            color: var(--dark-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+            header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            color: var(--dark-color);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .logo-text p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .options-panel {
+            width: 300px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .option-section {
+            margin-bottom: 15px;
+        }
+
+            .option-section h3 {
+                margin-bottom: 12px;
+                color: var(--dark-color);
+                font-size: 16px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .option-section h3 i {
+                    color: var(--primary-color);
+                }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+            .option-item:hover {
+                background-color: #f7faff;
+                border-color: var(--primary-color);
+            }
+
+            .option-item.selected {
+                background-color: #f0f4ff;
+                border-color: var(--primary-color);
+            }
+
+        .option-checkbox {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 2px solid #cbd5e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .option-item.selected .option-checkbox {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .option-desc {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 2px;
+        }
+
+        .time-slider {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .time-display {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 10px;
+        }
+
+        .task-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+
+            .task-input:focus {
+                outline: none;
+                border-color: var(--primary-color);
+            }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chat-header {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .chat-header i {
+                font-size: 20px;
+            }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-message {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .user-message .message-avatar {
+            background-color: var(--accent-color);
+        }
+
+        .ai-message .message-avatar {
+            background-color: var(--primary-color);
+        }
+
+        .message-content {
+            max-width: 75%;
+        }
+
+        .message-bubble {
+            padding: 14px 18px;
+            border-radius: 18px;
+            line-height: 1.5;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-message .message-bubble {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            border-bottom-right-radius: 5px;
+        }
+
+        .ai-message .message-bubble {
+            background-color: #f0f4ff;
+            color: var(--dark-color);
+            border-bottom-left-radius: 5px;
+            border: 1px solid rgba(74, 108, 247, 0.1);
+        }
+
+        .learning-plan {
+            background-color: white;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            margin-top: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .plan-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+            .plan-header i {
+                color: var(--primary-color);
+                font-size: 20px;
+            }
+
+        .plan-section {
+            margin-bottom: 15px;
+        }
+
+            .plan-section:last-child {
+                margin-bottom: 0;
+            }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .time-slot {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+            .time-slot:last-child {
+                border-bottom: none;
+            }
+
+        .time-range {
+            font-weight: 600;
+            color: var(--primary-color);
+            min-width: 100px;
+        }
+
+        .task-details {
+            flex: 1;
+        }
+
+        .task-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .task-desc {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .priority {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+            .priority.high {
+                background-color: #fee2e2;
+                color: var(--danger-color);
+            }
+
+            .priority.medium {
+                background-color: #fef3c7;
+                color: var(--warning-color);
+            }
+
+            .priority.low {
+                background-color: #d1fae5;
+                color: var(--success-color);
+            }
+
+        .suggestion-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+        }
+
+            .suggestion-item i {
+                color: var(--primary-color);
+                margin-top: 3px;
+            }
+
+        .input-area {
+            display: flex;
+            padding: 20px;
+            border-top: 1px solid #f1f5f9;
+            background-color: white;
+            gap: 12px;
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            outline: none;
+            font-size: 16px;
+            resize: none;
+            max-height: 120px;
+            transition: var(--transition);
+            background-color: #f8fafc;
+        }
+
+            #user-input:focus {
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 2px rgba(74, 108, 247, 0.2);
+            }
+
+        #send-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(74, 108, 247, 0.3);
+        }
+
+            #send-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(74, 108, 247, 0.4);
+            }
+
+            #send-btn:active {
+                transform: translateY(0);
+            }
+
+            #send-btn:disabled {
+                background: #cbd5e0;
+                transform: none;
+                box-shadow: none;
+                cursor: not-allowed;
+            }
+
+        .typing-indicator {
+            display: none;
+            padding: 14px 18px;
+            background-color: #f0f4ff;
+            border-radius: 18px;
+            width: fit-content;
+            border-bottom-left-radius: 5px;
+            border: 1px solid rgba(74, 108, 247, 0.1);
+            margin-bottom: 5px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+            .typing-dot:nth-child(1) {
+                animation-delay: 0s;
+            }
+
+            .typing-dot:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .typing-dot:nth-child(3) {
+                animation-delay: 0.4s;
+            }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+
+            30% {
+                transform: translateY(-5px);
+                opacity: 1;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #718096;
+            font-size: 14px;
+            padding: 15px;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+            .generate-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(74, 108, 247, 0.4);
+            }
+
+        .start-timer-btn {
+            background: linear-gradient(135deg, var(--success-color), #34d399);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+            .start-timer-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+            }
+
+        .timer-display {
+            display: none;
+            background-color: #f0f4ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .active-timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .timer-task {
+            font-weight: 600;
+        }
+
+        .timer-time {
+            font-size: 18px;
+            color: var(--accent-color);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--warning-color);
+        }
+
+            .notification.show {
+                transform: translateX(0);
+            }
+
+        .notification-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--warning-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .notification-message {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .options-panel {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .chat-messages {
+                padding: 15px;
+            }
+
+            .input-area {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>智能学习规划助手</h1>
+                    <p>制定高效学习计划，助力学业进步</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="options-panel">
+                <div class="option-section">
+                    <h3><i class="fas fa-cogs"></i> 学习模式</h3>
+                    <div class="option-group">
+                        <div class="option-item selected" data-value="深度专注">
+                            <div class="option-checkbox">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="option-text">
+                                <div>深度专注模式</div>
+                                <div class="option-desc">适合需要高度集中注意力的复杂任务</div>
+                            </div>
+                        </div>
+                        <div class="option-item" data-value="均衡分配">
+                            <div class="option-checkbox">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="option-text">
+                                <div>均衡分配模式</div>
+                                <div class="option-desc">适合多科目、多任务的学习安排</div>
+                            </div>
+                        </div>
+                        <div class="option-item" data-value="复习强化">
+                            <div class="option-checkbox">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="option-text">
+                                <div>复习强化模式</div>
+                                <div class="option-desc">适合巩固知识和备考复习</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-section">
+                    <h3><i class="fas fa-clock"></i> 学习时长</h3>
+                    <input type="range" min="1" max="8" value="3" class="time-slider" id="time-slider">
+                    <div class="time-display" id="time-display">3 小时</div>
+                </div>
+
+                <div class="option-section">
+                    <h3><i class="fas fa-tasks"></i> 学习任务</h3>
+                    <textarea class="task-input" id="task-input" placeholder="请输入您的学习任务，例如：
+- 复习高数第三章
+- 英语阅读练习
+- 物理习题"></textarea>
+                </div>
+
+                <button class="generate-btn" id="generate-btn">
+                    <i class="fas fa-magic"></i> 生成学习计划
+                </button>
+
+                <div class="timer-display" id="timer-display">
+                    <div class="active-timer">
+                        <i class="fas fa-clock"></i>
+                        <div class="timer-task" id="current-task">当前任务</div>
+                        <div class="timer-time" id="timer-time">00:00</div>
+                    </div>
+                </div>
+
+                <button class="start-timer-btn" id="start-timer-btn">
+                    <i class="fas fa-play"></i> 开始计时
+                </button>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <i class="fas fa-robot"></i>
+                    <span>学习规划助手</span>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        <div class="message-avatar">AI</div>
+                        <div class="message-content">
+                            <div class="message-bubble">
+                                您好！我是您的智能学习规划助手，专门帮助您制定高效的学习计划。
+                                <br><br>
+                                请在左侧选择您的学习偏好，然后点击"生成学习计划"按钮，我将为您制定个性化的学习时间安排。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="typing-indicator">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <textarea id="user-input" placeholder="您也可以直接输入您的学习需求..." rows="1"></textarea>
+                    <button id="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="notification-content">
+            <div class="notification-title">任务即将结束</div>
+            <div class="notification-message" id="notification-message">当前任务还有5分钟结束</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>智能学习规划助手 &copy; 2023 - 助力高效学习，成就更好自己</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const userInput = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+            const typingIndicator = document.getElementById('typing-indicator');
+            const generateBtn = document.getElementById('generate-btn');
+            const timeSlider = document.getElementById('time-slider');
+            const timeDisplay = document.getElementById('time-display');
+            const taskInput = document.getElementById('task-input');
+            const optionItems = document.querySelectorAll('.option-item');
+            const startTimerBtn = document.getElementById('start-timer-btn');
+            const timerDisplay = document.getElementById('timer-display');
+            const currentTaskDisplay = document.getElementById('current-task');
+            const timerTimeDisplay = document.getElementById('timer-time');
+            const notification = document.getElementById('notification');
+            const notificationMessage = document.getElementById('notification-message');
+
+            // 当前选中的选项
+            let selectedMode = '深度专注';
+            let selectedTime = 3;
+            let selectedTasks = '';
+
+            // 计时器相关变量
+            let currentTaskIndex = 0;
+            let tasks = [];
+            let timerInterval;
+            let remainingTime = 0;
+
+            // API配置
+            const API_URL = 'https://api.dify.ai/v1/chat-messages';
+            const API_KEY = 'app-B9KRGlNx6lX4klT4xqmpZWzp';
+
+            // 初始化选项
+            optionItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // 移除所有选中状态
+                    optionItems.forEach(i => i.classList.remove('selected'));
+                    // 添加当前选中状态
+                    this.classList.add('selected');
+                    // 更新选中的模式
+                    selectedMode = this.getAttribute('data-value');
+                });
+            });
+
+            // 时间滑块事件
+            timeSlider.addEventListener('input', function() {
+                selectedTime = this.value;
+                timeDisplay.textContent = selectedTime + ' 小时';
+            });
+
+            // 任务输入事件
+            taskInput.addEventListener('input', function() {
+                selectedTasks = this.value;
+            });
+
+            // 生成计划按钮事件
+            generateBtn.addEventListener('click', function() {
+                if (!selectedTasks.trim()) {
+                    alert('请先输入您的学习任务');
+                    taskInput.focus();
+                    return;
+                }
+
+                const message = `学习模式：${selectedMode}，学习时长：${selectedTime}小时，学习任务：${selectedTasks}`;
+                sendMessage(message);
+            });
+
+            // 开始计时按钮事件
+            startTimerBtn.addEventListener('click', function() {
+                if (tasks.length === 0) {
+                    alert('请先生成学习计划');
+                    return;
+                }
+
+                startTimer();
+            });
+
+            // 自动调整输入框高度
+            userInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+
+            // 发送消息函数
+            async function sendMessage(message = null) {
+                const userMessage = message || userInput.value.trim();
+
+                if (!userMessage) return;
+
+                // 添加用户消息到聊天界面
+                addMessageToChat('user', userMessage);
+
+                // 清空输入框
+                if (!message) {
+                    userInput.value = '';
+                    userInput.style.height = 'auto';
+                }
+
+                // 禁用发送按钮
+                sendBtn.disabled = true;
+                generateBtn.disabled = true;
+
+                // 显示正在输入指示器
+                typingIndicator.style.display = 'block';
+                scrollToBottom();
+
+                // 创建AI消息占位符
+                const aiMessageElement = createAIMessagePlaceholder();
+
+                try {
+                    // 调用Dify API
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${API_KEY}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            inputs: {
+                                text: userMessage
+                            },
+                            query: userMessage,
+                            response_mode: 'streaming',
+                            user: 'user-' + Date.now(),
+                            conversation_id: '',
+                            files: []
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(`API错误: ${response.status} - ${errorData.message || '未知错误'}`);
+                    }
+
+                    // 处理流式响应
+                    const reader = response.body.getReader();
+                    const decoder = new TextDecoder();
+                    let aiResponse = '';
+
+                    // 隐藏正在输入指示器
+                    typingIndicator.style.display = 'none';
+
+                    while (true) {
+                        const { value, done } = await reader.read();
+                        if (done) break;
+
+                        // 解码数据块
+                        const chunk = decoder.decode(value, { stream: true });
+                        const lines = chunk.split('\n');
+
+                        for (const line of lines) {
+                            if (line.startsWith('data: ')) {
+                                try {
+                                    const data = JSON.parse(line.substring(6));
+
+                                    // 检查是否有事件数据
+                                    if (data.event === 'text_message' || data.event === 'message') {
+                                        if (data.answer) {
+                                            aiResponse += data.answer;
+                                            updateAIMessage(aiMessageElement, aiResponse);
+                                        } else if (data.text) {
+                                            aiResponse += data.text;
+                                            updateAIMessage(aiMessageElement, aiResponse);
+                                        }
+                                    } else if (data.event === 'message_end') {
+                                        // 消息结束
+                                        finalizeAIMessage(aiMessageElement, aiResponse);
+                                        break;
+                                    } else if (data.event === 'error') {
+                                        throw new Error(data.message || '流式响应错误');
+                                    } else if (data.answer) {
+                                        // 直接包含答案的情况
+                                        aiResponse += data.answer;
+                                        updateAIMessage(aiMessageElement, aiResponse);
+                                    }
+                                } catch (e) {
+                                    // 忽略JSON解析错误，继续处理下一个数据块
+                                    console.log('解析数据块时出错:', e);
+                                }
+                            }
+                        }
+                    }
+
+                } catch (error) {
+                    // 隐藏正在输入指示器
+                    typingIndicator.style.display = 'none';
+
+                    // 添加错误消息到聊天界面
+                    addMessageToChat('ai', '抱歉，发生了错误：' + error.message);
+
+                    console.error('API调用错误:', error);
+                } finally {
+                    // 重新启用发送按钮
+                    sendBtn.disabled = false;
+                    generateBtn.disabled = false;
+                }
+            }
+
+            // 创建AI消息占位符
+            function createAIMessagePlaceholder() {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message ai-message';
+
+                const avatarDiv = document.createElement('div');
+                avatarDiv.className = 'message-avatar';
+                avatarDiv.textContent = 'AI';
+
+                const messageContentDiv = document.createElement('div');
+                messageContentDiv.className = 'message-content';
+
+                const bubbleDiv = document.createElement('div');
+                bubbleDiv.className = 'message-bubble';
+                bubbleDiv.textContent = '...'; // 初始占位符
+
+                messageContentDiv.appendChild(bubbleDiv);
+
+                messageDiv.appendChild(avatarDiv);
+                messageDiv.appendChild(messageContentDiv);
+
+                chatMessages.appendChild(messageDiv);
+                scrollToBottom();
+
+                return { messageDiv, bubbleDiv };
+            }
+
+            // 更新AI消息内容
+            function updateAIMessage(aiMessageElement, text) {
+                aiMessageElement.bubbleDiv.textContent = text;
+                scrollToBottom();
+            }
+
+            // 完成AI消息
+            function finalizeAIMessage(aiMessageElement, text) {
+                // 尝试解析学习计划格式
+                const formattedContent = formatLearningPlan(text);
+                aiMessageElement.bubbleDiv.innerHTML = formattedContent;
+
+                // 尝试从计划中提取任务信息
+                extractTasksFromPlan(text);
+
+                scrollToBottom();
+            }
+
+            // 格式化学习计划
+            function formatLearningPlan(text) {
+                // 这里可以添加更复杂的解析逻辑来美化学习计划的显示
+                // 目前简单处理，将文本中的换行符转换为HTML换行
+                return text.replace(/\n/g, '<br>');
+            }
+
+            // 从计划中提取任务信息
+            function extractTasksFromPlan(planText) {
+                // 这是一个简化的解析逻辑，实际应用中可能需要更复杂的解析
+                // 这里我们假设计划中有类似 "[时间段] - [任务名称]" 的格式
+                const lines = planText.split('\n');
+                tasks = [];
+
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i].trim();
+
+                    // 尝试匹配时间格式，例如 "09:00-10:00" 或 "9:00-10:00"
+                    const timeMatch = line.match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/);
+                    if (timeMatch) {
+                        // 尝试找到任务名称
+                        let taskName = '';
+                        // 查找下一行或当前行中的任务描述
+                        if (lines[i+1] && lines[i+1].includes('-')) {
+                            taskName = lines[i+1].split('-')[1]?.trim() || '未知任务';
+                        } else {
+                            taskName = line.split('-')[1]?.trim() || '未知任务';
+                        }
+
+                        // 计算任务时长（分钟）
+                        const startTime = timeMatch[1];
+                        const endTime = timeMatch[2];
+                        const duration = calculateDuration(startTime, endTime);
+
+                        tasks.push({
+                            name: taskName,
+                            startTime: startTime,
+                            endTime: endTime,
+                            duration: duration
+                        });
+                    }
+                }
+
+                // 如果没有解析到任务，创建一些默认任务
+                if (tasks.length === 0) {
+                    tasks = [
+                        { name: '学习任务1', startTime: '09:00', endTime: '10:00', duration: 60 },
+                        { name: '休息', startTime: '10:00', endTime: '10:15', duration: 15 },
+                        { name: '学习任务2', startTime: '10:15', endTime: '11:15', duration: 60 }
+                    ];
+                }
+
+                console.log('解析到的任务:', tasks);
+            }
+
+            // 计算时间间隔（分钟）
+            function calculateDuration(start, end) {
+                const startParts = start.split(':');
+                const endParts = end.split(':');
+
+                const startMinutes = parseInt(startParts[0]) * 60 + parseInt(startParts[1]);
+                const endMinutes = parseInt(endParts[0]) * 60 + parseInt(endParts[1]);
+
+                return endMinutes - startMinutes;
+            }
+
+            // 开始计时器
+            function startTimer() {
+                // 重置计时器
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                }
+
+                currentTaskIndex = 0;
+                startTaskTimer(currentTaskIndex);
+
+                // 显示计时器
+                timerDisplay.style.display = 'block';
+            }
+
+            // 开始单个任务计时
+            function startTaskTimer(taskIndex) {
+                if (taskIndex >= tasks.length) {
+                    // 所有任务完成
+                    timerTimeDisplay.textContent = '完成';
+                    currentTaskDisplay.textContent = '所有任务已完成';
+                    showNotification('恭喜！所有学习任务已完成！');
+                    return;
+                }
+
+                const task = tasks[taskIndex];
+                remainingTime = task.duration;
+
+                // 更新显示
+                currentTaskDisplay.textContent = task.name;
+                updateTimerDisplay();
+
+                // 设置计时器
+                timerInterval = setInterval(function() {
+                    remainingTime--;
+                    updateTimerDisplay();
+
+                    // 检查是否应该提醒
+                    if (remainingTime === 5) {
+                        showNotification(`"${task.name}" 还有5分钟结束`);
+                    }
+
+                    // 检查任务是否结束
+                    if (remainingTime <= 0) {
+                        clearInterval(timerInterval);
+
+                        // 任务结束通知
+                        showNotification(`"${task.name}" 已结束`);
+
+                        // 如果是休息任务，自动开始下一个任务
+                        if (task.name.includes('休息')) {
+                            setTimeout(function() {
+                                startTaskTimer(taskIndex + 1);
+                            }, 2000);
+                        } else {
+                            // 学习任务结束，询问是否开始下一个任务
+                            setTimeout(function() {
+                                if (confirm(`"${task.name}" 已结束。是否开始下一个任务？`)) {
+                                    startTaskTimer(taskIndex + 1);
+                                } else {
+                                    timerTimeDisplay.textContent = '已暂停';
+                                }
+                            }, 1000);
+                        }
+                    }
+                }, 1000); // 每秒更新一次
+            }
+
+            // 更新计时器显示
+            function updateTimerDisplay() {
+                const minutes = Math.floor(remainingTime);
+                const seconds = (remainingTime * 60) % 60;
+                timerTimeDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            }
+
+            // 显示通知
+            function showNotification(message) {
+                notificationMessage.textContent = message;
+                notification.classList.add('show');
+
+                // 5秒后隐藏通知
+                setTimeout(function() {
+                    notification.classList.remove('show');
+                }, 5000);
+            }
+
+            // 添加消息到聊天界面
+            function addMessageToChat(sender, message) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+
+                const avatarDiv = document.createElement('div');
+                avatarDiv.className = 'message-avatar';
+                avatarDiv.textContent = sender === 'user' ? '你' : 'AI';
+
+                const messageContentDiv = document.createElement('div');
+                messageContentDiv.className = 'message-content';
+
+                const bubbleDiv = document.createElement('div');
+                bubbleDiv.className = 'message-bubble';
+                bubbleDiv.textContent = message;
+
+                messageContentDiv.appendChild(bubbleDiv);
+
+                messageDiv.appendChild(avatarDiv);
+                messageDiv.appendChild(messageContentDiv);
+
+                chatMessages.appendChild(messageDiv);
+                scrollToBottom();
+            }
+
+            // 滚动到底部
+            function scrollToBottom() {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // 发送按钮点击事件
+            sendBtn.addEventListener('click', function() {
+                sendMessage();
+            });
+
+            // 输入框回车事件
+            userInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            // 初始滚动到底部
+            scrollToBottom();
+        });
+    </script>
+</body>
+</html>
